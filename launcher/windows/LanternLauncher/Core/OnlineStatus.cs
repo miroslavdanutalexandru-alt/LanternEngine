@@ -6,6 +6,16 @@ namespace BloodborneLauncher.Core
 {
     public static class OnlineStatus
     {
+        // Cheats are off exactly when the engine starts online (engine/start/online.cpp ConfigureOnline): Play online
+        // on with a seamless co-op room or a connected Hunter's Dream account. Seamless alone, or Play online with
+        // neither, starts offline. From Awakenchan/LanternEngine#109 (SotC-Work).
+        public static bool CheatsOff(Func<string, string, string> ini)
+        {
+            if (ini("online_enabled", "") != "1") return false;
+            if (ini("seamless_enabled", "") == "1") return true;
+            return ini("online_pool", "") == "huntersdream" && ini("online_connected", "1") == "1";
+        }
+
         public const string Lamp2Lamp = "Bloodborne.xml/Lamp2Lamp (warp between lamps)";
         public const string Lamp2LampBosses = "Bloodborne.xml/Lamp2Lamp: warp to bosses";
 
