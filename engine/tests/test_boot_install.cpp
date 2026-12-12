@@ -186,7 +186,7 @@ const std::vector<const char*> kEngine = {
     "Engine: camera adjustments enabled (distance, height and FOV)",
     "Engine: widescreen enabled: native camera aspect and 15 Scaleform stage pins",
     "Engine: picture tuning ready",
-    "Engine: Job slots: a Havok job that retries or ends returns its thread-memory slot (cutscene freezes)",
+    "Engine: Job slots: a Havok job that fails or ends returns its thread-memory slot at once (cutscene freezes)",
     "Engine: Game status: area, boss, level, Blood Echoes and Insight for the launcher's Discord status",
     "Loading: fast loading on (loading screens unpaced)",
     "Engine: Frame rate: the steep-ground slide follows the frame time (2 of 2 values)",
