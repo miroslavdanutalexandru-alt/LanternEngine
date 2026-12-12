@@ -30,7 +30,12 @@
 
 namespace Serialization {
 /* You should increment versions below once corresponding serialization scheme is changed. */
-static constexpr u32 ShaderBinaryVersion = 7u; // bbport: interpolated integer fix (Pascal)
+// bbport: 7 interpolated integer fix (Pascal); 10 GCN NaN/Inf rules (#109, BB_GCN_NAN; =0 keeps the 7 cache, which
+// was translated without them). 8 and 9 are the motion and capture versions below.
+static const u32 ShaderBinaryVersion = [] {
+    const char* env = std::getenv("BB_GCN_NAN");
+    return env && env[0] == '0' ? 7u : 10u;
+}();
 static constexpr u32 MotionShaderBinaryVersion = 8u; // runtime address descriptor, set 1
 static constexpr u32 CaptureShaderBinaryVersion = 9u;
 static constexpr u32 ShaderMetaVersion = 8u; // bbport: HwFragmentRuntimeInfo::depth_first
