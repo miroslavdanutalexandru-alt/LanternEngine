@@ -260,7 +260,8 @@ std::optional<DiscardKind> RoundTrip(DiscardKind kind, bool tone_curve, std::opt
     Serialization::Archive output;
     Serialization::Writer writer{output};
     writer.Write(u32{8});
-    writer.Write(u32{7});
+    const char* gcn_nan = std::getenv("BB_GCN_NAN"); // the shader binary version: 10 with the NaN rules, 7 without
+    writer.Write(gcn_nan && gcn_nan[0] == '0' ? u32{7} : u32{10});
     writer.Write(hash);
     writer.Write(size_t{0});
     spec.Serialize(output);
